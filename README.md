@@ -407,3 +407,5 @@ To contribute, fork the repository, make your changes in a feature branch, and o
 ## 📄 License
 
 This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) file for details.
+
+More of my projects: [github.com/TanKaizokuO](https://github.com/TanKaizokuO)
