@@ -20,6 +20,7 @@ int main(void) {
   run_activation_tests();
   run_gradient_tests();
   run_training_tests();
+  run_regression_tests();
 
   printf("\n%d passed, %d failed\n", g_test_counter.passed,
          g_test_counter.failed);
