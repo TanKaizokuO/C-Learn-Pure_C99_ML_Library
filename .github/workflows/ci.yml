@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    name: ${{ matrix.cc }} ${{ matrix.variant }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        cc: [gcc, clang]
+        variant: [strict, sanitizers]
+        include:
+          - variant: strict
+            cflags: -std=c99 -Wall -Wextra -pedantic -Werror -Iinclude
+            libs: -lm
+          - variant: sanitizers
+            cflags: >-
+              -std=c99 -g -Wall -Wextra -pedantic -Werror -Iinclude
+              -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer
+            libs: -lm -fsanitize=address,undefined
+    env:
+      MAKE_ARGS: CC=${{ matrix.cc }}
+      CFLAGS_ARG: ${{ matrix.cflags }}
+      LIBS_ARG: ${{ matrix.libs }}
+    steps:
+      - uses: actions/checkout@v7
+      # -B: rebuild even where a binary is already checked in.
+      - name: Build all programs
+        run: make -B $MAKE_ARGS CFLAGS="$CFLAGS_ARG" LIBS="$LIBS_ARG" all test_titanic_c
+      - name: Run tests
+        run: make $MAKE_ARGS CFLAGS="$CFLAGS_ARG" LIBS="$LIBS_ARG" test
+      - name: Run example programs
+        run: |
+          for p in demo train_lr train_logistic nn_demo test_titanic_c; do
+            echo "== $p"
+            ./$p > /dev/null
+          done

@@ -48,8 +48,8 @@ int main(void) {
   Matrix y = create_matrix(N_SAMPLES, 1);
 
   for (int i = 0; i < N_SAMPLES; i++) {
-    float x0 = ((float)rand() / RAND_MAX) * 2.0f - 1.0f;
-    float x1 = ((float)rand() / RAND_MAX) * 2.0f - 1.0f;
+    float x0 = ((float)rand() / (float)RAND_MAX) * 2.0f - 1.0f;
+    float x1 = ((float)rand() / (float)RAND_MAX) * 2.0f - 1.0f;
     X.data[i * N_FEATURES + 0] = x0;
     X.data[i * N_FEATURES + 1] = x1;
     y.data[i] = (x0 + x1 > 0.0f) ? 1.0f : 0.0f;
