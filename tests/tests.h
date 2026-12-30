@@ -13,5 +13,6 @@ void run_loss_tests(void);
 void run_activation_tests(void);
 void run_gradient_tests(void);
 void run_training_tests(void);
+void run_regression_tests(void);
 
 #endif /* TESTS_H */

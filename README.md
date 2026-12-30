@@ -1,5 +1,7 @@
 # C-Learn — A Machine Learning Library in Pure C
 
+[![CI](https://github.com/TanKaizokuO/C-Learn-Pure_C99_ML_Library/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/TanKaizokuO/C-Learn-Pure_C99_ML_Library/actions/workflows/ci.yml)
+
 > A lightweight, educational machine learning framework built from scratch in **pure C99** — no external ML dependencies, no black boxes.
 
 CML implements the full stack of machine learning fundamentals — from raw matrix arithmetic up to feedforward neural networks — entirely in C. Every gradient, every weight update, and every forward pass is written out explicitly, making it a hands-on reference for understanding how ML systems work at the systems level.
@@ -281,6 +283,7 @@ make test
 | `test_activations.c` | `relu`, `sigmoid`, and their derivatives (including the `z = 0` boundary) |
 | `test_gradients.c` | Numerical gradient checking of `backward_network` — every parameter of a 3-4-1 network, checked against `(L(w+ε) - L(w-ε)) / 2ε` |
 | `test_training.c` | Integration test proving `train_network` actually reduces loss over time |
+| `test_regression.c` | Linear and logistic regression: one training step against hand-computed values, and recovery of `y = 3x + 2` |
 
 ```
 Running C-Learn test suite...
@@ -290,11 +293,12 @@ Running C-Learn test suite...
 -- Activation tests --
 -- Gradient checking tests --
 -- Training loop integration test --
+-- Regression tests --
 
-66 passed, 0 failed
+77 passed, 0 failed
 ```
 
-`make test` exits nonzero if any assertion fails, so it's CI-friendly.
+`make test` exits nonzero if any assertion fails. CI builds with GCC and Clang (`-std=c99 -Wall -Wextra -pedantic -Werror`), runs the tests and example programs, and repeats this under AddressSanitizer and UndefinedBehaviorSanitizer.
 
 ---
 
@@ -337,7 +341,8 @@ C-Learn/
 │   ├── test_loss.c
 │   ├── test_activations.c
 │   ├── test_gradients.c              ← Numerical gradient checking
-│   └── test_training.c               ← Training-loop integration test
+│   ├── test_training.c               ← Training-loop integration test
+│   └── test_regression.c             ← Linear/logistic regression known answers
 │
 ├── docs/
 │   └── adr/
